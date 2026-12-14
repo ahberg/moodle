@@ -523,6 +523,7 @@ $string['notgradedyet'] = 'Not graded yet';
 $string['notifications'] = 'Notifications';
 $string['notifystudents'] = 'Notify students';
 $string['nousersselected'] = 'No users selected';
+$string['nousersselected_description'] = 'Clear your current filter or select a different user';
 $string['nousers'] = 'No users';
 $string['numberofdraftsubmissions'] = 'Drafts';
 $string['numberofparticipants'] = 'Participants';
