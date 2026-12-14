@@ -343,7 +343,9 @@ define([
                         // Reset whole grading page when there is a failure in retrieving the html
                         // i.e. user no longer under "requires grading" filter when graded
                         if (html === '') {
-                            $(document).trigger('reset-table', true);
+                            let url = new URL(window.location.href);
+                            url.searchParams.set("load-next-user", "1");
+                            window.location.href = url.toString();
                         }
 
                         this._niceReplaceNodeContents(this._region, html, js)

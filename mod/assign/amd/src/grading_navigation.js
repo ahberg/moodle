@@ -160,8 +160,7 @@ define(['jquery', 'core/notification', 'core/str', 'core/form-autocomplete',
 
             configPanel.find('select[name="filter"]').trigger('change');
 
-            $('[data-region="grade-panel"]').show();
-            $('[data-region="grade-actions-panel"]').show();
+
         } else {
             this._selectNoUser();
         }
@@ -272,7 +271,18 @@ define(['jquery', 'core/notification', 'core/str', 'core/form-autocomplete',
                 });
 
                 if (this._filteredUsers.length) {
-                    this._selectUserById(this._filteredUsers[foundIndex ?? 0].id);
+                  if (foundIndex !== null) {
+                    this._selectUserById(this._filteredUsers[foundIndex].id);
+                    } else {
+                        let url = new URL(window.location);
+                        if (parseInt(url.searchParams.get('load-next-user')) > 0) {
+                            url.searchParams.delete("load-next-user");
+                            window.history.replaceState({}, "", url);
+                            this._selectUserById(this._filteredUsers[0].id);
+                        } else {
+                            this._selectNoUser();
+                        }
+                    }
                 } else {
                     this._selectNoUser();
                 }
@@ -294,8 +304,6 @@ define(['jquery', 'core/notification', 'core/str', 'core/form-autocomplete',
             return;
         }
 
-        $('[data-region="grade-panel"]').hide();
-        $('[data-region="grade-actions-panel"]').hide();
 
         if (checker.checkFormForChanges('[data-region="grade-panel"] .gradeform')) {
             // Form has changes, so we need to confirm before switching users.
