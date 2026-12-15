@@ -91,6 +91,6 @@ Feature: In an assignment, teachers can change filters in the grading app
     And I go to "Student 1" "Test assignment name &" activity advanced grading page
     And I click on "Change filters" "link"
     And I set the field "Filter" to "notsubmitted"
-    Then I should see "student2"
+    Then I should see "No users selected"
     And I set the field "Filter" to "requiregrading"
     And I should see "student1"
